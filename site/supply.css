@@ -1,0 +1,22 @@
+#supply{align-self:center;background:#fff9efef;border:1px solid #dabfbe;color:#684d6e;font-size:14px;border-radius:22px;padding:0 16px;min-height:36px;z-index:1}
+#shop,#report{width:min(95vw,430px);padding:20px;color:#634954;overflow:auto}
+#shop h2{margin:0}#funds{color:#436c59;font-weight:600}
+#goods{margin:12px 0}#goods>div{display:flex;align-items:center;gap:5px;border-top:1px solid #eddaca;padding:9px 0}
+#goods i,.cat .snack{width:43px;height:43px;font:30px/43px sans-serif}
+#goods :is(svg,img),.cat .snack :is(svg,img){width:100%;height:100%;object-fit:contain}
+#shop small{color:#76586d}#goods span{flex:1;font-size:15px}#goods small{display:block}
+#goods button{font-size:13px;line-height:1.35;border-radius:15px;background:#eee3f2;padding:4px 10px}
+#goods button+button{background:#dceddd}#goods button:disabled{opacity:.52}
+.feedback,#download{font-size:13px;color:#76516c;text-decoration:underline;text-underline-offset:3px;padding:8px 4px;display:block;text-align:center}
+#report{text-align:center}#report #download{display:inline-block}#poster{display:block;width:100%;height:auto;-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto}
+.notice{position:fixed;left:50%;top:15%;transform:translateX(-50%);background:#523c56;color:white;padding:10px;border-radius:12px;z-index:1000;white-space:nowrap}
+.settled{text-align:center;font-size:14px;color:#4b705e}
+#trioMask .settled strong,#trioMask .settled{color:white}#trioMask .feedback{color:white}
+#trioMask{overflow:auto;text-align:center;gap:4px;background:#4d3956dc}
+#trioMask .settled button{margin:4px auto 0}
+#arcade .gameTop button{flex-shrink:0;padding:0 5px;font-size:13px}
+#choices img{height:72px;object-fit:contain}
+#cover{overflow:auto}
+@media(max-width:400px){#arcade .gameTop strong{font-size:14px}#arcade #choices button{min-height:86px;font-size:16px}}
+@media(max-height:500px){#supply{position:absolute;top:51px;left:4vw;min-height:30px;font-size:12px}#trioMask{justify-content:flex-start}}
+@media(max-width:390px){#games{font-size:11px;white-space:nowrap}}

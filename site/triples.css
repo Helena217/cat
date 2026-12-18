@@ -1,0 +1,43 @@
+#arcade #choices #triples{background:#ebe1f3}
+#arcade #choices button{min-height:80px;margin-top:8px}
+#arcade.sorting{max-width:98vw;width:min(98vw,540px);padding:6px 10px;max-height:98dvh}
+#arcade.sorting .gameTop strong{font-size:15px}
+#arcade.sorting button{min-height:36px;padding:0 8px;font-size:13px}
+#trove{text-align:center}
+.trioBar,#trioWatch{display:flex;align-items:center;justify-content:space-evenly;gap:4px}
+.trioBar button,#trioMask button{background:#eadff1;color:#663c72}
+#trioWatch{height:67px;max-width:425px;margin:auto}
+#trioWatch img{width:15%;max-width:63px;transition:translate .25s}
+#trioWatch[data-cat="0"] img:first-child,#trioWatch[data-cat="1"] img:last-child{translate:0 -4px}
+#trioVoice{font-size:13px;background:#eee1f3;border-radius:14px;padding:6px 8px;line-height:1.35}
+#trioWatch[data-cat="0"] span{background:#def0de}
+#trioVoice:empty{visibility:hidden}
+#trioStats,#trioHelp{font-size:12px;color:#795d72}
+#trioField{position:relative;margin:4px auto;width:min(100%,max(266px,calc(96dvh - 330px)));aspect-ratio:1;background:#ece2d4;border-radius:18px;overflow:hidden}
+#trioCards,#trioMask{position:absolute;inset:0}
+#trioCards.practice{inset:-19%}
+#arcade.sorting .trioPiece,#trioTray i{border:1px solid #b7a0bd;box-shadow:inset 0 -3px #dfcde2;border-radius:16%;background:#fffdf6;min-height:0;padding:0;aspect-ratio:1;opacity:1}
+#trioCards button{position:absolute;width:calc(100% / 7);height:calc(100% / 7)}
+#arcade.sorting button.covered{filter:brightness(.69)}
+#trove .trioPiece img,#trove .trioPiece svg{width:90%;height:90%;object-fit:contain;pointer-events:none}
+#trove .trioPiece img[src*="walk"]{translate:0 -11%}
+#trioMask{background:#5e476590;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;color:white;font-size:18px}
+#trioMask button{min-width:115px}
+#trioTray{position:relative;display:grid;grid-template-columns:repeat(var(--slots,5),1fr);gap:3px;background:#95b49c;border-radius:13px;padding:5px;margin:4px auto;width:min(100%,calc(var(--slots,5) * 54px),calc(var(--slots,5) * 13.5vw))}
+#trioTray i{border:none;box-shadow:none;background:#d7e6d6}
+#trioTray button{width:100%}
+#trioReserve{display:flex;gap:2px}
+#trioReserve:empty{display:none}
+#trioReserve button{width:clamp(31px,9vw,43px)}
+.trioPop{position:absolute;left:45%;bottom:15%;font-size:28px;pointer-events:none;animation:pawOut .5s ease-out forwards}
+@keyframes pawOut{to{transform:translateY(-30px) scale(1.45);opacity:0}}
+@media(max-width:355px){#arcade.sorting button{font-size:12px;padding-inline:5px}}
+@media(max-height:640px){#trioHelp{display:none}#trioWatch{height:57px}}
+@media(orientation:landscape) and (max-height:575px){
+ #arcade.sorting{width:min(98vw,820px)}
+ #trove{display:grid;grid-template-columns:45% 55%;align-items:center}
+ #trioField{grid-column:2;grid-row:1/3;width:min(100%,calc(96dvh - 60px))}
+ #trioBottom,#trioStats{min-width:0}
+ #trioWatch{height:72px}
+ #trioReserve button{width:30px}
+}

@@ -1,0 +1,52 @@
+*{box-sizing:border-box}
+body{margin:0;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;background:linear-gradient(#fff6eb,#ffe5d4 65%,#f4d6c4);color:#634954;font:16px/1.6 "PingFang SC","Microsoft YaHei",sans-serif;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;touch-action:manipulation}
+button:focus-visible{outline:3px solid #984f74;outline-offset:2px}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+header{padding:max(env(safe-area-inset-top),18px) 4vw 6px;display:flex;align-items:center;gap:10px;z-index:2}
+header img{width:48px;border-radius:32%;border:1px solid #ebd7cb}
+h1{font-size:clamp(17px,3vw,23px);letter-spacing:.04em;margin:0 auto 0 0}
+#install,#help,#prompt{background:#fffcf6d9;border:1px solid #ebd7cb;border-radius:24px;padding:0 16px;font-size:14px}
+#help{width:44px;padding:0}
+main{position:relative;flex:auto;isolation:isolate}
+.sun,.cloud,.hills{position:absolute;pointer-events:none;z-index:-1}
+.sun{width:min(22vw,18vh);aspect-ratio:1;right:20%;bottom:41%;background:#ffd19b;border-radius:50%;box-shadow:0 0 0 12px #ffdbab47,0 0 0 26px #ffdbab26}
+.cloud{left:13%;top:25%;width:clamp(78px,15vw,220px);height:10px;border-radius:50px;background:#fffaf1}
+.cloud:before,.cloud:after{content:"";position:absolute;background:inherit;height:7px;width:56%;top:-15px;left:25%;border-radius:inherit}
+.cloud:after{top:18px;left:52%;width:28%;height:5px}
+.small{left:73%;top:49%;transform:scale(.7)}
+.hills{inset:32% 0 0;background:url(hills.svg) bottom/100% 100% no-repeat}
+.hills:after{content:"";position:absolute;bottom:0;width:100%;height:min(6vh,42px);background:linear-gradient(#e7bca2,#f4cfb6);border-top:5px solid #ffdfc6;box-shadow:0 -3px #be8e79}
+.cat{position:absolute;left:0;bottom:0;padding:0;touch-action:none;cursor:grab;will-change:transform;visibility:hidden;min-height:0}
+.cat:before{content:"";position:absolute;width:62%;height:8%;background:#905f5829;border-radius:50%;bottom:-3%}
+.cat img{width:100%;pointer-events:none;position:relative}
+.cat span{position:absolute;top:calc(100% + 6px);font-size:14px;letter-spacing:.12em}
+.cat.held{cursor:grabbing;z-index:3}
+.held span,.held:before{display:none}
+#heart{position:absolute;bottom:0;left:0;font-style:normal;color:#ea698f;font-size:26px;z-index:4;pointer-events:none}
+footer{text-align:center;border-top:5px solid #deb19c;background:repeating-linear-gradient(90deg,#0000 0 calc(24vw - 2px),#dfb79f55 calc(24vw - 2px) 24vw),linear-gradient(#f4cfb6 0 43px,#e9bfa5 43px 45px,#f6d8bf 45px);padding:62px 0 max(14px,env(safe-area-inset-bottom))}
+footer{border-top:2px solid #e7bca2}
+nav{display:inline-flex;padding:7px;background:#fffbf4;border:1px solid #e6c6b2;border-radius:36px;box-shadow:0 4px 0 #bf8e7429}
+nav button{font-size:15px;width:112px;border-radius:28px;min-height:48px}
+nav button+button{margin-left:3px}
+#social svg{fill:#e98899;stroke:#e98899}
+#pause[aria-pressed=true]{background:#f9dce1}
+@media(hover:hover){button:not(.cat):hover{background:#f7e8df}}
+#hint{margin:12px 0 0;font-size:13px;letter-spacing:.06em}
+dialog{background:#fffdf9;border:none;border-radius:22px;padding:25px;color:inherit;width:min(92vw,420px);max-height:88dvh;font-size:14px}
+dialog::backdrop{background:#53324347}
+form button{position:absolute;right:8px;top:6px;font-size:24px;width:44px}
+#about img{display:block;width:46%;margin:auto;mix-blend-mode:multiply}
+h2{margin:6px 0;font-size:20px}
+#about h2,#about p:first-of-type{text-align:center}
+#cache,strong,small{color:#98456b}
+[hidden]{display:none!important}
+@media(max-width:560px){
+.hills{top:47%}
+header{gap:5px;padding-inline:3vw}header img{width:36px}#install span{display:none}#install{width:44px;padding:0}
+nav button{width:21vw;flex-direction:column;font-size:13px;gap:2px;padding:5px 0}
+}
+@media(max-height:500px){
+header{padding:4px 5vw 0}header img{width:32px}h1{font-size:16px}
+footer{padding:32px 0 max(4px,env(safe-area-inset-bottom))}#hint{display:none}nav{padding:2px}nav button{min-height:40px;font-size:13px}.cat span{top:100%;font-size:12px}
+}

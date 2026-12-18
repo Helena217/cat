@@ -1,0 +1,51 @@
+@media(max-width:640px){nav button{width:17.6vw;flex-direction:column;font-size:13px;gap:2px;padding:4px 0}}
+#arcade{width:min(96vw,460px);padding:16px;max-height:97dvh;color:#604755;background:#fff9f2}
+#arcade button{padding:0 10px;font-size:14px;border-radius:18px}
+#arcade button:disabled{opacity:.5}
+.gameTop,#gameActions,#bench{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.gameTop strong{font-size:16px;text-align:center}
+#arcade #choices button{width:100%;min-height:104px;margin-top:12px;justify-content:flex-start;background:#f0e6f2;text-align:left;font-size:18px;font-weight:bold}
+#arcade #choices button+button{background:#f9e3ce}
+#choices img{width:23%;margin-right:6px}
+#choices small{display:block;font-size:12px;font-weight:400;color:#705c66}
+.gameSide{display:flex;flex-direction:column;align-items:center}
+#stats{font-size:16px;font-weight:bold;color:#755283;font-variant-numeric:tabular-nums}
+#bench{width:100%;text-align:center;white-space:pre-line;line-height:1.4;min-height:64px;font-size:13px}
+#bench img{width:16%;max-width:68px}
+#gameActions{justify-content:center;margin:5px auto 10px;gap:12px}
+#gameActions button,#advanceGame{background:#eadff1;color:#613c6c;min-width:80px}
+#playArea{position:relative;width:min(100%,57dvh);margin:auto;container-type:inline-size}
+#grid{aspect-ratio:1;display:grid;grid-template:repeat(4,1fr)/repeat(4,1fr);padding:2%;gap:1.6%;border-radius:18px;background:#cdbfd4;touch-action:none}
+#grid.tiles>div{display:grid;place-items:center;border-radius:10px;background:#e6dce8;font:bold 7cqw system-ui;color:#fff}
+#grid .tile.t1{background:#e1f1dc;color:#36593e}
+#grid .tile.t2{background:#f9edff;color:#72457c}
+#grid .tile.t3{background:#a4cdab;color:#214839}
+#grid .tile.t4{background:#cbabd9;color:#49274f}
+#grid .tile.t5{background:#518462}
+#grid .tile.t6{background:#855792}
+#grid .tile.t7{background:#386450}
+#grid .tile.t8{background:#633472;font-size:6cqw}
+#grid.hit{grid-template:repeat(3,1fr)/repeat(3,1fr);background:linear-gradient(#f8e3c8,#e7bc99)}
+#arcade #grid .hole{position:relative;min-height:0;padding:0;background:none;overflow:hidden}
+.hole:before{content:"";position:absolute;bottom:7%;width:90%;height:26%;background:#885f51;border-radius:50%;box-shadow:0 4px #ffe3c1}
+.hole div{position:absolute;inset:0 0 10%;overflow:hidden;border-radius:0 0 45% 45%/0 0 15% 15%}
+.hole img{position:absolute;left:0;bottom:0;width:100%;transform:translateY(110%);pointer-events:none}
+.hole.up img{transform:none;transition:transform .14s}
+.hole.retreat img,.hole.who2 img{animation:sink .15s both}
+.hole.struck:not(.who2) img{animation:bonk .24s both}
+.hole span{position:absolute;top:0;font:bold 5cqw system-ui;color:#7a3549;text-shadow:0 1px 3px white}
+.who0 span{color:#205433}
+@keyframes sink{from{transform:none}}
+@keyframes bonk{0%{transform:none}35%{transform:rotate(-12deg)}60%{transform:rotate(10deg)}100%{transform:scale(.2);opacity:0}}
+#cover{position:absolute;inset:0;background:#47354d66;border-radius:18px;display:grid;place-items:center}
+#cover>div{background:#fffaf4;border-radius:16px;padding:14px;width:87%;text-align:center}
+#milestone{display:block;color:#795086;font-size:15px;line-height:1.4;margin:0 0 8px}
+#message{margin:0 0 9px;font-size:16px}
+#advanceGame{margin:auto}
+@media(orientation:landscape) and (max-height:550px){
+ #arcade{width:min(96vw,760px);padding:6px 12px}
+ #match{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+ #playArea{width:min(100%,75dvh)}
+ #bench img{width:12%}
+}
+@media(prefers-reduced-motion:reduce){.hole img{animation:none!important;transition:none!important}}

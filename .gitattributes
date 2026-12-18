@@ -1,0 +1,3 @@
+# Preserve original source encodings and line endings.
+* -text
+*.sh text eol=lf

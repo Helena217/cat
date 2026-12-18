@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff6eb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>攘夷猫猫观察日记</title>
+<link rel="manifest" href="./app.webmanifest">
+<link rel="apple-touch-icon" href="./icons/180.png">
+<link rel="icon" href="./icons/192.png">
+<link rel="stylesheet" href="./style.css">
+<script defer src="./behavior.js"></script>
+<link rel="stylesheet" href="./scene.css">
+<script defer src="./events.js"></script>
+<script defer src="./lines.js"></script>
+<script defer src="./holidays.js"></script>
+<script defer src="./speech.js"></script>
+<link rel="stylesheet" href="care.css">
+<script defer src="./calendar.js"></script>
+<script defer src="./care.js"></script>
+<script defer src="./stride.js"></script>
+<script defer src="./app.js"></script>
+<link rel="stylesheet" href="./games.css"><link rel="stylesheet" href="./mines.css"><script defer src="./mines.js"></script><link rel="stylesheet" href="./triples.css"><script defer src="./triples.js"></script><script defer src="./games.js"></script><script defer src="./audio.js"></script><link rel="stylesheet" href="./supply.css"><script defer src="./supply.js"></script></head>
+<body>
+<header>
+<img src="icons/192.png" alt=""><h1>攘夷猫猫观察日记</h1>
+<button id="treat" aria-label="喂食、抚摸和今日观察">喂食</button>
+<button id="install" aria-label="安装说明"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>安装</span></button>
+<button id="help" aria-label="设置、玩法与关于"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 2.8q-1 .5-1 1.7m0 3v.2"/></svg></button>
+</header>
+<button id="supply">物资补给站 · 投喂</button>
+<dialog id="shop"><form method="dialog"><button aria-label="关闭">×</button></form>
+<h2>物资补给站</h2><p id="funds"></p>
+<label>背包投喂给 <select id="recipient"><option value="0">桂猫</option><option value="1">高杉猫</option></select></label>
+<div id="goods"></div><small>完成任务获得金币 · 仅限本机游戏内兑换<br>合成每 500 分、讨伐每 100 分各得 5 金币。排雷通关得 20 金币。清理第二关通关得 100 金币，失败时消除过半得 5 金币。</small></dialog>
+<dialog id="report"><form method="dialog"><button aria-label="关闭">×</button></form><a id="download" download="攘夷作战战报.png">下载 PNG</a> · 也可长按图片保存<img id="poster" alt="本轮战报"></dialog>
+<main id="stage" aria-label="猫猫的活动区域">
+<div id="season"></div><div class="sun"></div>
+<div class="cloud"></div><div class="cloud small"></div>
+<div class="hills"></div>
+<div id="festival" hidden><span></span></div>
+<div id="fire" aria-hidden="true"></div>
+<div id="bubble" role="status" hidden></div>
+<i id="heart" hidden>♥</i>
+<button class="cat" aria-label="桂猫"><img draggable="false" src="assets/katsura-walk.png" alt=""><span>桂猫</span></button>
+<button class="cat" aria-label="高杉猫"><img draggable="false" src="assets/takasugi-walk.png" alt=""><span>高杉猫</span></button>
+</main>
+<footer>
+<nav>
+<button id="pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg><span>暂停</span></button>
+<button id="summon"><svg viewBox="0 0 24 24"><path d="M2 7l5 5-5 5m20-10-5 5 5 5"/><circle cx="12" cy="12" r="2"/></svg>召唤</button>
+<button id="size"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg><span>大小</span></button>
+<button id="social"><svg viewBox="0 0 24 24"><path d="M12 20 4 12C-2 5 7 1 12 7c5-6 14-2 8 5Z"/></svg>互动</button>
+<button id="games"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="5"/><path d="M6 12h6m-3-3v6m6-2h1m1-3h1"/></svg>攘夷任务室</button></nav>
+<p id="hint" role="status">轻点睡觉或唤醒 · 拖动拎起猫猫</p>
+</footer>
+<dialog id="info">
+<form method="dialog"><button aria-label="关闭">×</button></form>
+<section id="about">
+<img src="assets/together.png" alt="高杉猫与桂猫">
+<h2>攘夷猫猫观察日记</h2>
+<p>高杉猫 &amp; 桂猫 · 网页版 v1.1</p>
+<fieldset><legend>观察设置</legend>
+<label>随机对话<input type="checkbox" id="chat"></label>
+<label>随机互动<input type="checkbox" id="events"></label>
+<label>节日特效<input type="checkbox" id="effects"></label>
+<label>昼夜<select id="light"><option value="auto">自动跟随时间</option><option value="dawn">清晨</option><option value="day">白天</option><option value="dusk">黄昏</option><option value="night">夜晚</option></select></label>
+</fieldset>
+<fieldset><legend>声音</legend>
+<label>背景音乐<input type="checkbox" id="music"></label>
+<label>音乐音量<input type="range" min="0" max="100" id="musicLevel"></label>
+<label>游戏音效<input type="checkbox" id="fx"></label>
+<label>音效音量<input type="range" min="0" max="100" id="fxLevel"></label>
+<small id="soundStatus" role="status"></small></fieldset>
+<p>轻点猫猫让它睡觉，再点一次唤醒。拖动拎起，松手落地。点「召唤」让两只猫靠在一起，「大小」切换小、中、大。点「互动」听猫猫聊天，再点换一段。上面的随机互动开关控制跟随、陪睡和爱心。</p>
+<p>猫猫只在页面内活动。设置、位置和睡眠状态保存在本机，不同步到其他设备。</p>
+<p>本作品为参考《银魂》角色形象制作的非官方同人桌宠，仅供个人娱乐及非商业交流使用。原作相关权利归原权利人所有。</p>
+<strong>免费电子无料，禁止商用及倒卖。</strong>
+<details><summary>音乐与授权</summary>
+<p>作曲与音乐制作 · PeriTune / むつき醒（Sei Mutsuki）</p>
+<p>日常 · <a href="https://peritune.com/blog/2019/11/05/michikusa3/" target="_blank" rel="noopener noreferrer">Michikusa3</a></p>
+<p>小游戏 · <a href="https://peritune.com/blog/2015/11/23/michikusa/" target="_blank" rel="noopener noreferrer">Michikusa</a></p>
+<p>高桂纪念互动 · <a href="https://peritune.com/blog/2016/10/18/sakuya3/" target="_blank" rel="noopener noreferrer">Sakuya3</a></p>
+<p>夜间 · <a href="https://peritune.com/blog/2021/06/06/shizima4/" target="_blank" rel="noopener noreferrer">Shizima4</a></p>
+<p>以上四曲均使用<a href="https://peritune.com/about/" target="_blank" rel="noopener noreferrer">官方</a>循环版 MP3，文件仅重命名，未剪辑或转码。播放时调节音量、循环及淡入淡出。音乐按 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> 授权，不受本作非商用声明限制。游戏音效由程序即时合成。</p></details>
+</section>
+<section id="guide" hidden>
+<h2>把猫猫带回家</h2>
+<p id="cache" role="status">正在准备离线资源…</p>
+<button id="prompt" hidden>安装到设备</button>
+<p><b>iPhone / iPad</b><br>用 Safari 打开，点共享 → 添加到主屏幕，若有「作为网页 App 打开」请开启。</p>
+<p><b>安卓手机</b><br>用手机自带的浏览器打开本页，在菜单里找「添加到桌面」「添加到主屏幕」或「创建快捷方式」。找不到也可以直接在浏览器里玩。</p>
+<p><b>Windows / Mac</b><br>在 Chrome 或 Edge 中使用地址栏或菜单中的安装选项。也可以直接在浏览器里玩。</p>
+<p>安装后请先联网从新图标打开一次，确认离线资源已就绪。清除网站数据会清除存档和离线资源。</p>
+</section>
+<small id="storage"></small>
+</dialog>
+<dialog id="care"><form method="dialog"><button aria-label="关闭">×</button></form><h2>今日观察</h2>
+<section><p></p><button></button><button>抚摸</button></section><section><p></p><button></button><button>抚摸</button></section>
+<small></small></dialog><dialog id="arcade" aria-label="攘夷任务室"></dialog></body></html>

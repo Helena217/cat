@@ -1,0 +1,42 @@
+#arcade #choices #sweeper{background:#dfefdf}
+#arcade.sweeping{width:min(97vw,620px);max-width:97vw;padding:10px 14px}
+#minePanel{--ink:#604755;max-width:100%;text-align:center}
+.mineControls,#mineStats,#mineBench{display:flex;justify-content:space-evenly;align-items:center;gap:4px}
+#mineStats{font-size:13px;font-weight:bold;font-variant-numeric:tabular-nums;color:#704983}
+#difficulty,.mineControls button{border:0;border-radius:18px;padding:6px;background:#eee3f2;color:var(--ink);min-height:38px}
+#difficulty{max-width:43%;font:inherit}
+.mineControls button[aria-pressed=true]{background:#497457;color:white}
+#mineResult{font-weight:bold;font-size:13px}
+#mineResult:empty{display:none}
+#mineBench{height:78px;margin:auto;max-width:420px}
+#mineBench img{width:17%;max-width:72px;transition:translate .25s}
+#mineBench[data-cat="0"] img:first-child,#mineBench[data-cat="1"] img:last-child{translate:0 -5px}
+#mineSpeech{background:#f0e6f2;border-radius:15px;padding:7px 10px;font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+#mineSpeech:empty{visibility:hidden}
+#mineBench[data-cat="0"] #mineSpeech{background:#dceede}
+#mineView{max-height:clamp(125px,calc(95dvh - 285px),480px);overflow:auto;overscroll-behavior:contain;background:#e9dfec;border-radius:12px;margin:5px auto;max-width:100%;width:fit-content}
+#mineGrid{display:grid;grid-template-columns:repeat(var(--cols),var(--side));--side:clamp(27px,calc((96vw - 60px)/9),38px);gap:2px;padding:4px;touch-action:pan-x pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#arcade #mineGrid button{height:var(--side);min-height:0;min-width:0;touch-action:pan-x pan-y;border-radius:6px;padding:0;background:#c7b2d4;box-shadow:inset 0 -3px #74578730,inset 0 1px #fff8;font:bold 17px system-ui}
+#arcade #mineGrid .open{background:#fffaf4;box-shadow:none;color:#48314e}
+#arcade #mineGrid .n1{color:#316550}
+#arcade #mineGrid .n2{color:#614181}
+#arcade #mineGrid .n3{color:#b03c49}
+#arcade #mineGrid .n4{color:#354885}
+#arcade #mineGrid .n5{color:#91401b}
+#arcade #mineGrid .paw{background:#d3ebd3}
+.paw:after{content:'🐾';font-size:16px;pointer-events:none}
+#arcade #mineGrid .wrong{background:#ffcabb}
+#arcade #mineGrid .bomb{background:#fff3de url(assets/justaway.png) center/contain no-repeat}
+#arcade #mineGrid .boom{background-color:#ffa895}
+@media(prefers-reduced-motion:no-preference){.boom{animation:bonkMine .32s}}
+@keyframes bonkMine{25%{transform:translateX(-3px) scale(1.12)}75%{transform:translateX(3px)}}
+@media(orientation:landscape) and (max-height:550px){
+ #arcade.sweeping{width:98vw;padding:4px 10px}
+ #minePanel{display:grid;grid-template-columns:38% 60%;gap:0 2%;align-items:center}
+ #mineView{grid-column:2;grid-row:1/6;max-height:calc(95dvh - 60px)}
+ #mineBench{height:70px}
+ #mineStats{flex-wrap:wrap;font-size:12px}
+ #minePanel small{font-size:11px}
+ .mineControls{flex-wrap:wrap}
+ #arcade .mineControls button{padding:0 6px}
+}
